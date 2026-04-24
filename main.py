@@ -1,8 +1,4 @@
-"""
-Лабораторная работа №1 — демонстрационный запуск.
-
-Показывает работу с тремя источниками задач через единый контракт TaskSource.
-"""
+"""Лабораторная работа №1 — запуск и проверка работы источников задач."""
 
 from contract import TaskSource
 from task_receiver import receive_tasks, receive_from_many
@@ -40,7 +36,7 @@ def demo_combined_sources() -> None:
         ApiStubTaskSource(),
     ]
     all_tasks = receive_from_many(sources)
-    print(f"  Всего задач получено: {len(all_tasks)}")
+    print(f"  Всего задач: {len(all_tasks)}")
     for task in all_tasks:
         print(f"  {task}")
 
@@ -48,11 +44,9 @@ def demo_combined_sources() -> None:
 def demo_runtime_check() -> None:
     print_section("5. Runtime-проверка контракта")
 
-    # Проверка корректного источника
     valid = GeneratorTaskSource(count=2)
     print(f"  GeneratorTaskSource — isinstance(TaskSource): {isinstance(valid, TaskSource)}")
 
-    # Проверка объекта, не реализующего контракт
     class BadSource:
         pass
 
@@ -63,11 +57,10 @@ def demo_runtime_check() -> None:
     try:
         receive_tasks(bad)  # type: ignore[arg-type]
     except TypeError as exc:
-        print(f"  TypeError поймана: {exc}")
+        print(f"  TypeError: {exc}")
 
-    # issubclass — проверка на уровне класса
-    print(f"\n  issubclass(FileTaskSource, TaskSource):      {issubclass(FileTaskSource, TaskSource)}")
-    print(f"  issubclass(BadSource, TaskSource):           {issubclass(BadSource, TaskSource)}")
+    print(f"\n  issubclass(FileTaskSource, TaskSource): {issubclass(FileTaskSource, TaskSource)}")
+    print(f"  issubclass(BadSource, TaskSource):      {issubclass(BadSource, TaskSource)}")
 
 
 if __name__ == "__main__":

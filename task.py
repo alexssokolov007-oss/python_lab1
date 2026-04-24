@@ -4,8 +4,6 @@ from typing import Any
 
 @dataclass
 class Task:
-    """Минимальная структура задачи: идентификатор и произвольные данные."""
-
     id: str
     payload: Any
 
