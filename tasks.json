@@ -1,0 +1,5 @@
+[
+  {"id": "file-1", "payload": {"text": "Обработать заказ #101",  "priority": "high"}},
+  {"id": "file-2", "payload": {"text": "Отправить уведомление", "priority": "low"}},
+  {"id": "file-3", "payload": {"text": "Сформировать отчёт",    "priority": "medium"}}
+]
